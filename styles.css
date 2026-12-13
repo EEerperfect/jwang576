@@ -228,14 +228,14 @@ svg { display: block; }
 }
 .visual-caption span:last-child { text-align: right; }
 
-.about-band, .honors-section { background: var(--ink); color: var(--paper); }
+.about-band, .honors-section { background: var(--paper-deep); color: var(--ink); }
 .about-grid {
   display: grid;
   grid-template-columns: .45fr 1.25fr .8fr;
   gap: clamp(2rem, 6vw, 6rem);
   padding-block: clamp(5rem, 9vw, 8rem);
 }
-.about-band .section-index, .honors-section .section-index { color: var(--gold); }
+.about-band .section-index, .honors-section .section-index { color: var(--accent); }
 .about-copy h2, .section-heading h2, .contact-section h2 {
   margin: 0 0 1.7rem;
   font-family: var(--serif);
@@ -244,10 +244,10 @@ svg { display: block; }
   letter-spacing: -.045em;
   line-height: 1.02;
 }
-.about-copy p { color: color-mix(in srgb, var(--paper) 72%, transparent); font-size: 1.05rem; }
+.about-copy p { color: var(--ink-soft); font-size: 1.05rem; }
 .quick-facts { margin: 0; }
-.quick-facts div { padding: 1rem 0 1.2rem; border-top: 1px solid rgba(244,241,234,.2); }
-.quick-facts dt { color: var(--gold); font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.quick-facts div { padding: 1rem 0 1.2rem; border-top: 1px solid var(--line); }
+.quick-facts dt { color: var(--accent); font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
 .quick-facts dd { margin: .25rem 0 0; font-family: var(--serif); font-size: 1.15rem; }
 
 .section-block { padding-block: clamp(5rem, 9vw, 8.5rem); }
@@ -282,11 +282,26 @@ svg { display: block; }
 .publication-page { padding-top: clamp(3rem, 6vw, 6rem); }
 .journey-page { max-width: 940px; }
 .journey-page .section-heading { display: block; }
-.honors-page { padding-top: 0; }
-.next-page { padding-block: clamp(4rem, 7vw, 6.5rem); }
-.next-page > a { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-top: .8rem; padding-block: 1rem; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 3.8rem); line-height: 1.1; }
-.next-page > a span:last-child { color: var(--accent); transition: transform .2s ease; }
-.next-page > a:hover span:last-child { transform: translateX(.4rem); }
+.honors-page { padding-top: clamp(2rem, 5vw, 4rem); }
+.site-nav > .language-switch { color: var(--accent); white-space: nowrap; }
+.approach-copy h3 { margin: 1.8rem 0 .35rem; font-family: var(--serif); font-size: 1.5rem; }
+.approach-copy p { margin: 0; }
+.selected-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem); }
+.selected-paper { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.selected-lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.selected-paper figure { margin: 0 0 1rem; }
+.selected-paper img { display: block; width: 100%; height: clamp(180px, 28vw, 320px); object-fit: contain; }
+.selected-lead img { height: clamp(300px, 42vw, 510px); }
+.selected-paper figcaption { margin-top: .65rem; color: var(--ink-soft); font-size: .8rem; }
+.selected-copy h2 { margin: .5rem 0; font: 400 clamp(1.25rem, 2.3vw, 2rem)/1.22 var(--serif); overflow-wrap: anywhere; }
+.selected-copy a:hover { text-decoration: underline; }
+.selected-copy > p:not(.journal) { color: var(--ink-soft); }
+:lang(zh-Hans) { --serif: 'Songti SC', 'Noto Serif CJK SC', Georgia, serif; }
+:lang(zh-Hans) .page-hero h1, :lang(zh-Hans) .hero h1, :lang(zh-Hans) .contact-page-section h1 { font-size: clamp(2.45rem, 6vw, 5.8rem); line-height: 1.15; letter-spacing: 0; }
+@media (max-width: 700px) {
+  .selected-grid, .selected-lead { grid-template-columns: 1fr; }
+  .selected-lead { gap: .65rem; }
+}
 .section-heading {
   display: grid;
   grid-template-columns: 1.3fr .7fr;
@@ -370,21 +385,21 @@ svg { display: block; }
 
 .honors-section { padding-block: clamp(5rem, 9vw, 8.5rem); }
 .honors-section .section-heading { grid-template-columns: 1fr; }
-.honors-list { border-top: 1px solid rgba(244,241,234,.2); }
-.honor { display: grid; grid-template-columns: 120px 1fr .7fr; gap: 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid rgba(244,241,234,.2); }
-.honor > p { color: var(--gold); }
+.honors-list { border-top: 1px solid var(--line); }
+.honor { display: grid; grid-template-columns: 120px 1fr .7fr; gap: 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.honor > p { color: var(--accent); }
 .honor h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 400; }
-.honor span { color: color-mix(in srgb, var(--paper) 62%, transparent); }
+.honor span { color: var(--ink-soft); }
 
-.contact-section { padding-block: clamp(5rem, 10vw, 9rem); background: var(--accent); color: #fff6ed; }
+.contact-section { padding-block: clamp(5rem, 10vw, 9rem); background: var(--paper-deep); color: var(--ink); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 8vw, 8rem); }
-.contact-section .section-index { color: #ffd0ad; }
+.contact-section .section-index { color: var(--accent); }
 .contact-section h2 { margin-top: .8rem; max-width: 620px; font-size: clamp(3.4rem, 7vw, 7.5rem); }
 .contact-page-section { min-height: calc(100vh - 80px); display: flex; align-items: center; }
 .contact-page-section h1 { margin: .8rem 0 0; max-width: 680px; font-family: var(--serif); font-size: clamp(3.7rem, 8vw, 8rem); font-weight: 400; letter-spacing: -.055em; line-height: .93; }
-.contact-page-section h1 em { color: #ffd0ad; font-weight: 400; }
+.contact-page-section h1 em { color: var(--accent); font-weight: 400; }
 .contact-copy { align-self: end; }
-.contact-copy > p { max-width: 580px; font-size: 1.15rem; color: rgba(255,246,237,.82); }
+.contact-copy > p { max-width: 580px; font-size: 1.15rem; color: var(--ink-soft); }
 .email-link { display: inline-flex; gap: 1rem; align-items: center; margin-top: 1.6rem; padding-bottom: .35rem; border-bottom: 1px solid currentColor; font-family: var(--serif); font-size: clamp(1.35rem, 2.7vw, 2.2rem); }
 .social-links { display: flex; gap: 1.5rem; margin-top: 3rem; }
 .social-links a { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }

@@ -2,18 +2,28 @@ const root = document.documentElement;
 const themeButton = document.querySelector('.theme-toggle');
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.site-nav');
-const showMoreButton = document.querySelector('.show-more');
-const extraPapers = document.querySelectorAll('.extra-paper');
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'dark' || savedTheme === 'light') {
-  root.dataset.theme = savedTheme;
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  themeButton?.setAttribute('aria-pressed', String(theme === 'dark'));
+  themeColor?.setAttribute('content', getComputedStyle(root).getPropertyValue('--paper').trim());
+}
+
+try {
+  applyTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
+} catch {
+  applyTheme('light');
 }
 
 themeButton?.addEventListener('click', () => {
   const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = nextTheme;
-  localStorage.setItem('theme', nextTheme);
+  applyTheme(nextTheme);
+  try {
+    localStorage.setItem('theme', nextTheme);
+  } catch {
+    // The current page can still switch themes when storage is unavailable.
+  }
 });
 
 menuButton?.addEventListener('click', () => {
@@ -27,15 +37,6 @@ navigation?.querySelectorAll('a').forEach((link) => {
     menuButton?.setAttribute('aria-expanded', 'false');
     navigation.classList.remove('is-open');
   });
-});
-
-showMoreButton?.addEventListener('click', () => {
-  const expanded = showMoreButton.getAttribute('aria-expanded') === 'true';
-  showMoreButton.setAttribute('aria-expanded', String(!expanded));
-  extraPapers.forEach((paper) => paper.classList.toggle('is-visible', !expanded));
-  showMoreButton.innerHTML = expanded
-    ? 'Show more publications <span aria-hidden="true">↓</span>'
-    : 'Show fewer publications <span aria-hidden="true">↑</span>';
 });
 
 const year = document.querySelector('#year');
