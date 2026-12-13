@@ -292,7 +292,9 @@ svg { display: block; }
 .selected-paper figure { margin: 0 0 1rem; }
 .selected-paper img { display: block; width: 100%; height: clamp(180px, 28vw, 320px); object-fit: contain; }
 .selected-lead img { height: clamp(300px, 42vw, 510px); }
-.selected-paper figcaption { margin-top: .65rem; color: var(--ink-soft); font-size: .8rem; }
+.selected-paper .citation-authors, .citation-row .citation-authors { margin: .65rem 0 .2rem; color: var(--ink-soft); font-size: .94rem; }
+.selected-paper .citation-details, .citation-row .citation-details { margin: 0 0 .9rem; color: var(--ink-soft); font-size: .9rem; }
+.paper-row.citation-row { display: block; }
 .selected-copy h2 { margin: .5rem 0; font: 400 clamp(1.25rem, 2.3vw, 2rem)/1.22 var(--serif); overflow-wrap: anywhere; }
 .selected-copy a:hover { text-decoration: underline; }
 .selected-copy > p:not(.journal) { color: var(--ink-soft); }
